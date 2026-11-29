@@ -1,6 +1,6 @@
 #ifndef STATEMACHINE_MENUSTATE_HPP
 #define STATEMACHINE_MENUSTATE_HPP
-#include "qnd/stateMachine/state.hpp"
+#include "qnd/stateMachine/State.hpp"
 #include "qnd/initializer.hpp"
 #include "qnd/spriteSheet.hpp"
 
