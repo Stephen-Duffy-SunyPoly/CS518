@@ -20,6 +20,12 @@ SDL_FPoint operator-(const SDL_FPoint & a, const SDL_FPoint & b) {
     return result;
 }
 
+SDL_FPoint& operator-=(SDL_FPoint& a, const SDL_FPoint& b) {
+    a.x -= b.x;
+    a.y -= b.y;
+    return a;
+}
+
 SDL_FPoint &operator*=(SDL_FPoint & a, const float b) {
     a.x *= b;
     a.y *= b;
