@@ -44,10 +44,11 @@ bool MenuState::handleEvent(SDL_Event& event) {
     return  false;
 }
 void MenuState::draw(SDL_Renderer* renderer) {
-    if (splashState == nullptr) {
-        splashState = framework->getState("splash");
+
+    splashState = getPrevious();
+    if (splashState != nullptr) {
+        splashState->draw(renderer);
     }
-    splashState->draw(renderer);
     font.drawStringCentered(renderer,"Menu",1078/2,100);
     SDL_SetRenderDrawColor(renderer, 0x44, 0x66, 0x99,0xff);
     SDL_FRect r{

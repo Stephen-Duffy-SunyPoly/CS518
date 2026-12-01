@@ -58,6 +58,15 @@ void qnd::stateMachine::Framework::registerState(const std::string& name, State*
     states.insert({name,state});
 }
 
+qnd::stateMachine::State* qnd::stateMachine::Framework::getPreviousState(const State* thisState) {
+    for (Uint32 i = stateStack.size()-1;i>0;i++) {
+        if (stateStack[i] == thisState) {
+            return stateStack[i-1];
+        }
+    }
+   return nullptr;
+}
+
 void qnd::stateMachine::Framework::run() {
     bool shouldRun = true;
     qnd::FrameRate frameRate{};
