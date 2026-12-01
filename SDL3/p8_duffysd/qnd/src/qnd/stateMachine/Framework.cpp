@@ -5,7 +5,7 @@
 
 #include "qnd/frameRate.hpp"
 
-#define MY_WINDOW_FLAGS (SDL_WINDOW_RESIZABLE)
+#define MY_WINDOW_FLAGS (0)
 
 
 qnd::stateMachine::Framework::Framework(const int width, const int height, const char* title, Initializer& init):
