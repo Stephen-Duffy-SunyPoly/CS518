@@ -49,7 +49,9 @@ add_subdirectory(qnd)
 #        qnd/stateMachine/State.hpp)
 
 #regular application stuff
-add_executable(p8_duffysd main.cpp  ${ASSET_OUTPUT_SOURCE})
+add_executable(p8_duffysd main.cpp  ${ASSET_OUTPUT_SOURCE}
+        MenuState.cpp
+        MenuState.hpp)
 
 if (MSVC)
     # /W4 is the second-highest warning level for MSVC

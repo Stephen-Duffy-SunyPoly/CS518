@@ -53,9 +53,15 @@ qnd::Initializer & qnd::Initializer::addWindow(const char *title, const int widt
         }
         if (windowOut != nullptr) {
             *windowOut = window;
+        } else {
+            SDL_Log("Null window! %s",SDL_GetError());
+            throw InitializeException();
         }
         if (rendererOut != nullptr) {
             *rendererOut = renderer;
+        } else {
+            SDL_Log("Null renderer! %s",SDL_GetError());
+            throw InitializeException();
         }
         hasWindow = true;
     }
@@ -250,6 +256,7 @@ int qnd::Initializer::getWindowHeight() const {
 }
 
 qnd::Initializer::~Initializer() {
+    SDL_Log("Deinitializing");
     if (!cleanedUp) {
         cleanup();
     }

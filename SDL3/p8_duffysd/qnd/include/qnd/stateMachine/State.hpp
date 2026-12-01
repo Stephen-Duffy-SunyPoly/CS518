@@ -8,7 +8,7 @@ namespace qnd::stateMachine {
     class State {
         protected:
             Framework * framework = nullptr;
-            State * getPrevious() const;
+            [[nodiscard]] State * getPrevious() const;
         public:
             explicit State(Framework& framework);//, Initializer& init each specific state will likely need to take in the initializer, but it is not necessary here
             virtual bool handleEvent(SDL_Event& event) = 0;
