@@ -20,18 +20,7 @@ if(NOT SDL3_FOUND)
 endif ()
 
 # asset compiler
-add_executable(compile_resource compile_resource.cpp)
-set_property(TARGET compile_resource PROPERTY RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/temp")
-set(ASSET_OUTPUT_HEADER "${CMAKE_CURRENT_BINARY_DIR}/assets.h")
-set(ASSET_OUTPUT_SOURCE "${CMAKE_CURRENT_BINARY_DIR}/assets.c")
-file(GLOB ASSET_STUFF "${CMAKE_CURRENT_SOURCE_DIR}/assets/*")
-
-add_custom_command(
-        OUTPUT ${ASSET_OUTPUT_HEADER} ${ASSET_OUTPUT_SOURCE}
-        COMMAND $<TARGET_FILE:compile_resource> ${ASSET_STUFF}
-        DEPENDS compile_resource ${ASSET_STUFF}
-        WORKING_DIRECTORY ${CMAKE_CURRENT_BIN_DIR}
-)
+set(QND_ASSET_DIR "${CMAKE_CURRENT_SOURCE_DIR}/assets")
 
 add_subdirectory(qnd)
 
@@ -49,7 +38,7 @@ add_subdirectory(qnd)
 #        qnd/stateMachine/State.hpp)
 
 #regular application stuff
-add_executable(p8_duffysd main.cpp  ${ASSET_OUTPUT_SOURCE}
+add_executable(p8_duffysd main.cpp  #${ASSET_OUTPUT_SOURCE}
         MenuState.cpp
         MenuState.hpp
         globalThings.cpp
@@ -63,6 +52,6 @@ else()
     target_compile_options(p8_duffysd PRIVATE -Wall -Wextra -Wpedantic)
 endif()
 
-target_include_directories(p8_duffysd PRIVATE ${CMAKE_CURRENT_BINARY_DIR})
+#target_include_directories(p8_duffysd PRIVATE ${CMAKE_CURRENT_BINARY_DIR})
 
-target_link_libraries(p8_duffysd PRIVATE SDL3::SDL3 SDL3_image::SDL3_image QND)
+target_link_libraries(p8_duffysd PRIVATE SDL3::SDL3 SDL3_image::SDL3_image QND ASSETS)

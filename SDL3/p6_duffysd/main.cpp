@@ -121,7 +121,7 @@ int main() {
                     break;
             }
         }
-
+SDLK_RETURN2
         //draw the background
         SDL_RenderTexture(renderer, background,nullptr,nullptr);
 
