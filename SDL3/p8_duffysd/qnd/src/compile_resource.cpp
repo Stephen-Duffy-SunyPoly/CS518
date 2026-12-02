@@ -11,7 +11,10 @@ int main(int argc, char *argv[]) {
         return EXIT_FAILURE;
     }
 
-    std::ofstream headerFile("assets.h");
+    std::filesystem::create_directory("include");
+    std::filesystem::create_directory("src");
+
+    std::ofstream headerFile("include/assets.h");
     //header guard
     headerFile << "#ifndef ASSETS_H" << std::endl;
     headerFile << "#define ASSETS_H" << std::endl;
@@ -23,7 +26,7 @@ int main(int argc, char *argv[]) {
     headerFile << "#endif" << std::endl<<std::endl;
 
 
-    std::ofstream dataFile("assets.c");
+    std::ofstream dataFile("src/assets.c");
     dataFile << "#include \"assets.h\"" << std::endl;
 
     for (int i = 1; i < argc; i++) {
@@ -59,7 +62,8 @@ int main(int argc, char *argv[]) {
         }
         dataFile << "};" << std::endl;
         //wright the size
-        headerFile << "const int "<<fileName<<"_size = " << bytesWritten << ";" << std::endl;
+        dataFile << "const int "<<fileName<<"_size = " << bytesWritten << ";" << std::endl;
+        headerFile << "extern const int "<<fileName<<"_size;" << std::endl;
         headerFile << "extern const Uint8 "<<fileName<<"_data[];" << std::endl;
 
         assetFile.close();

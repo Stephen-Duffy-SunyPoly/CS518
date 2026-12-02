@@ -23,8 +23,8 @@ if(QND_ASSET_DIR)
 #CMAKE_BINARY_DIR
     set_property(TARGET compile_resource PROPERTY RUNTIME_OUTPUT_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/compile_resource")
     get_target_property(COMPILE_RESOURCE_OUTPUT_DIR compile_resource RUNTIME_OUTPUT_DIRECTORY)
-    set(ASSET_OUTPUT_HEADER "${COMPILE_RESOURCE_OUTPUT_DIR}/assets.h")
-    set(ASSET_OUTPUT_SOURCE "${COMPILE_RESOURCE_OUTPUT_DIR}/assets.c")
+    set(ASSET_OUTPUT_HEADER "${COMPILE_RESOURCE_OUTPUT_DIR}/include/assets.h")
+    set(ASSET_OUTPUT_SOURCE "${COMPILE_RESOURCE_OUTPUT_DIR}/src/assets.c")
     file(GLOB ASSET_STUFF "${QND_ASSET_DIR}/*")
 
     add_custom_command(
@@ -35,7 +35,7 @@ if(QND_ASSET_DIR)
     )
 
     add_library(ASSETS ${ASSET_OUTPUT_SOURCE})
-    target_include_directories(ASSETS PUBLIC ${COMPILE_RESOURCE_OUTPUT_DIR})
+    target_include_directories(ASSETS PUBLIC "${COMPILE_RESOURCE_OUTPUT_DIR}/include")
     target_link_libraries(ASSETS PUBLIC SDL3::SDL3)
 
 endif ()
