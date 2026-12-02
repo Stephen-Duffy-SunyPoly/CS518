@@ -22,23 +22,11 @@ endif ()
 # asset compiler
 set(QND_ASSET_DIR "${CMAKE_CURRENT_SOURCE_DIR}/assets")
 
+# load the qnd library
 add_subdirectory(qnd)
 
-#set(QND_SOURCES qnd/frameRate.cpp qnd/spriteSheet.cpp qnd/initializer.cpp
-#        qnd/initializer.hpp
-#        qnd/list.hpp
-#        qnd/math.cpp
-#        qnd/math.hpp
-#        qnd/audioInfo.hpp
-#        qnd/sound.cpp
-#        qnd/sound.hpp
-#        qnd/stateMachine/Framework.cpp
-#        qnd/stateMachine/Framework.hpp
-#        qnd/stateMachine/State.cpp
-#        qnd/stateMachine/State.hpp)
-
 #regular application stuff
-add_executable(p8_duffysd main.cpp  #${ASSET_OUTPUT_SOURCE}
+add_executable(p8_duffysd main.cpp
         MenuState.cpp
         MenuState.hpp
         globalThings.cpp
@@ -51,7 +39,5 @@ else()
     # all other non Microsoft compilers
     target_compile_options(p8_duffysd PRIVATE -Wall -Wextra -Wpedantic)
 endif()
-
-#target_include_directories(p8_duffysd PRIVATE ${CMAKE_CURRENT_BINARY_DIR})
 
 target_link_libraries(p8_duffysd PRIVATE SDL3::SDL3 SDL3_image::SDL3_image QND ASSETS)
