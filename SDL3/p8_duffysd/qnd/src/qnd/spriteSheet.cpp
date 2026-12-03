@@ -41,26 +41,26 @@ SDL_Texture* qnd::SpriteSheet::getTexture() const {
 }
 
 qnd::Font::Font(SDL_Texture* texture): SpriteSheet(texture, 16,8){}
-int qnd::Font::textWidth(const char* text) const {
+int qnd::Font::textWidth(const char* text, float scale) const {
     //TODO handle new lines
-    return  static_cast<int>(SDL_strlen(text)) * getWidth();
+    return  static_cast<int>(static_cast<float>(SDL_strlen(text) * getWidth()) * scale);
 }
-int qnd::Font::textHeight([[maybe_unused]] const char* text) const {
+int qnd::Font::textHeight([[maybe_unused]] const char* text, float scale) const {
     //TODO handle new lines
-    return getHeight();
+    return static_cast<int>(static_cast<float>(getHeight()) * scale);
 }
 
-void qnd::Font::drawString(SDL_Renderer* renderer, const char* str, const int x, const int y) {
+void qnd::Font::drawString(SDL_Renderer* renderer, const char* str, const int x, const int y, float scale) {
     int i =0;
     while (*str != '\0') {
-        draw(renderer, *str, x+i*getWidth(),y,1.0f);
+        draw(renderer, *str, x+i*static_cast<int>(static_cast<float>(getWidth()) * scale),y,scale);
         str++;
         i++;
     }
 }
 
-void qnd::Font::drawStringCentered(SDL_Renderer* renderer, const char* str, const int x, const int y) {
-    const int stringWidth = textWidth(str);
-    const int stringHeight = textHeight(str);
-    drawString(renderer, str, x-stringWidth/2,y-stringHeight/2);
+void qnd::Font::drawStringCentered(SDL_Renderer* renderer, const char* str, const int x, const int y, float scale) {
+    const int stringWidth = textWidth(str,scale);
+    const int stringHeight = textHeight(str,scale);
+    drawString(renderer, str, x-stringWidth/2,y-stringHeight/2,scale);
 }

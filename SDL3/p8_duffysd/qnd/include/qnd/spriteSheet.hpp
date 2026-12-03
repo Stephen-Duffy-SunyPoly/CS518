@@ -27,11 +27,11 @@ namespace qnd {
     public:
         explicit Font(SDL_Texture* texture);
 
-        int textWidth(const char* text) const;
-        int textHeight(const char* text) const;
+        int textWidth(const char* text, float scale = 1.0f) const;
+        int textHeight(const char* text, float scale = 1.0f) const;
 
-        void drawString(SDL_Renderer * renderer, const char * str, int x, int y);
-        void drawStringCentered(SDL_Renderer * renderer, const char * str, int x, int y);
+        void drawString(SDL_Renderer * renderer, const char * str, int x, int y, float scale = 1.0f);
+        void drawStringCentered(SDL_Renderer * renderer, const char * str, int x, int y, float scale = 1.0f);
 
     };
 }

@@ -3,5 +3,6 @@
 #include "qnd/spriteSheet.hpp"
 
 extern qnd::Font * generalFont;
+extern  qnd::Font * coolFont;
 
 #endif //P8_DUFFYSD_GLOBALTHINGS_HPP

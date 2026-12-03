@@ -29,9 +29,10 @@ bool MenuState::handleEvent(SDL_Event& event) {
     return  false;
 }
 void MenuState::draw(SDL_Renderer* renderer) {
-    SDL_SetRenderDrawColor(renderer, 255, 255, 255, 255);
+    SDL_SetRenderDrawColor(renderer, 120, 120, 120, 255);
     SDL_RenderClear(renderer);
-    generalFont->drawStringCentered(renderer, "Main Menu", 540, 60);
+    coolFont->drawStringCentered(renderer, "The Legend", 540, 60, 3.0f);
+    coolFont->drawStringCentered(renderer, "of the Skater", 540, 140, 3.0f);
     SDL_SetRenderDrawColor(renderer, 27, 210, 118, 255);
     SDL_RenderFillRect(renderer, &skateButton);
     generalFont->drawStringCentered(renderer, "Skate", static_cast<int>(skateButton.x + skateButton.w / 2), static_cast<int>(skateButton.y + skateButton.h / 2));

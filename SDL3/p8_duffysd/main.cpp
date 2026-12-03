@@ -4,12 +4,13 @@
 #include <qnd/stateMachine/Framework.hpp>
 #include "MenuState.hpp"
 #include "globalThings.hpp"
-#include "assets.h"
+#include <assets.h>
 
 
 constexpr SDL_InitFlags initFLags = SDL_INIT_VIDEO | SDL_INIT_AUDIO;
 
 qnd::Font * generalFont;
+qnd::Font * coolFont;
 
 int main([[maybe_unused]] int argc, [[maybe_unused]] char* argv[]) {
 
@@ -21,6 +22,10 @@ int main([[maybe_unused]] int argc, [[maybe_unused]] char* argv[]) {
     init.addTexture(font_22x32_png_data, font_22x32_png_size,&fontTexture,true);
     qnd::Font mainFont(fontTexture);
     generalFont = &mainFont;
+    SDL_Texture * coolFontTexture;
+    init.addTexture(pixelta_regular_png_data, pixelta_regular_png_size,&coolFontTexture,true);
+    qnd::Font coolFontL(coolFontTexture);
+    coolFont = &coolFontL;
 
     //create and register states
     framework.registerState("menu",new MenuState(framework,init));
