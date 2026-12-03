@@ -1,6 +1,8 @@
 #include "MenuState.hpp"
 #include "globalThings.hpp"
 #include <qnd/math.hpp>
+
+#include "qnd/stateMachine/Framework.hpp"
 #include "SDL3/SDL_log.h"
 
 SDL_FRect skateButton ={.x = 440,.y = 220,.w = 200,.h = 50};
@@ -16,7 +18,7 @@ bool MenuState::handleEvent(SDL_Event& event) {
         if (skateButton^mousePos) {
             SDL_Log("To Skate");
         } else if (aboutButton^mousePos) {
-            SDL_Log("To About");
+            framework->transitionTo(framework->getState("about"));
         } else if (quitButton^mousePos) {
             SDL_Event qe;
             qe.type = SDL_EVENT_QUIT;
