@@ -6,7 +6,7 @@ AboutState::AboutState(qnd::stateMachine::Framework& framework) : State(framewor
 bool AboutState::handleEvent(SDL_Event& event) {
     if (event.type == SDL_EVENT_KEY_DOWN) {
         if (event.key.key == SDLK_ESCAPE) {
-            framework->popTransition();
+            framework->transitionTo(framework->getState("menu"));
             return true;
         }
     }
