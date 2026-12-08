@@ -1,4 +1,5 @@
 #include "StartStoryState.hpp"
+#include <assets.h>
 
 #include "globalThings.hpp"
 #include "qnd/stateMachine/Framework.hpp"
@@ -14,7 +15,15 @@ const char * texts[] = {
     "I must SKATE!"
 };
 
-StoryStartState::StoryStartState(qnd::stateMachine::Framework& framework) : qnd::stateMachine::State(framework) {}
+StoryStartState::StoryStartState(qnd::stateMachine::Framework& framework, qnd::Initializer& init) : qnd::stateMachine::State(framework) {
+    init.addTexture(dragon_png_data, dragon_png_size, &dragonTexture);
+    init.addTexture(dwarf_anim_png_data, dwarf_anim_png_size, &dwarf_anim, true);
+    init.addTexture(princes_jpg_data, princes_jpg_size, &princessTexture, true);
+    init.addTexture(skate_png_data, skate_png_size, &skateTexture,true);
+    init.addTexture(Wonderful_winter_jpeg_data, Wonderful_winter_jpeg_size, &background);
+
+    dwarf = new qnd::SpriteSheet(dwarf_anim, 3, 1);
+}
 bool StoryStartState::handleEvent(SDL_Event& event) {
     if (event.type == SDL_EVENT_KEY_DOWN) {
         int currentTextLength = static_cast<int>(SDL_strlen(texts[currentText]));
@@ -38,6 +47,60 @@ bool StoryStartState::handleEvent(SDL_Event& event) {
 void StoryStartState::draw(SDL_Renderer* renderer) {
     SDL_SetRenderDrawColor(renderer, 120, 120, 255, 255);
     SDL_RenderClear(renderer);
+    SDL_RenderTexture(renderer,background, nullptr, nullptr);
+
+    SDL_FRect textureSize = {};
+    switch (currentText) {
+        case 1:
+            textureSize.x = 100;
+            textureSize.y = 0;
+            textureSize.w = 880;
+            textureSize.h = 400;
+            SDL_RenderTexture(renderer, dragonTexture, nullptr, &textureSize);
+            break;
+        case 2:
+            textureSize.x = 100;
+            textureSize.y = 0;
+            textureSize.w = 880;
+            textureSize.h = 400;
+            SDL_RenderTexture(renderer, dragonTexture, nullptr, &textureSize);
+            textureSize.x = 350;
+            textureSize.y = 250;
+            textureSize.w = 130;
+            textureSize.h = 150;
+            SDL_RenderTexture(renderer, princessTexture, nullptr, &textureSize);
+            break;
+        case 3:
+            dwarf->draw(renderer,0,300,10,1.0f);
+            break;
+        case 4:
+            textureSize.x = 300;
+            textureSize.y = 0;
+            textureSize.w = 880.0f*0.7;
+            textureSize.h = 400.0f*0.7;
+            SDL_RenderTexture(renderer, dragonTexture, nullptr, &textureSize);
+            textureSize.x = 350.0f+200.0f*0.7;
+            textureSize.y = 250.0f*0.7;
+            textureSize.w = 130.0f*0.7;
+            textureSize.h = 150.0f*0.7;
+            SDL_RenderTexture(renderer, princessTexture, nullptr, &textureSize);
+            break;
+        case 5:
+            dwarf->draw(renderer,1,300,10,1.0f);
+            break;
+        case 6:
+            dwarf->draw(renderer,2,300,10,1.0f);
+            break;
+        case 7:
+            dwarf->draw(renderer,0,300,50,1.0f);
+            textureSize.x = 350.0f+200.0f*0.7;
+            textureSize.y = 0;
+            textureSize.w = 130.0f*0.7;
+            textureSize.h = 150.0f*0.7;
+            SDL_RenderTexture(renderer, skateTexture, nullptr, &textureSize);
+            break;
+        default: break;
+    }
 
     SDL_SetRenderDrawColor(renderer, 255, 255, 255, 255);
     SDL_FRect textBox = {200,400, 1080-400,200};
@@ -63,4 +126,8 @@ void StoryStartState::draw(SDL_Renderer* renderer) {
 void StoryStartState::enter() {
     currentText = 0;
     currentTextDisplayedAmount = 0;
+}
+
+StoryStartState::~StoryStartState() {
+    delete dwarf;
 }

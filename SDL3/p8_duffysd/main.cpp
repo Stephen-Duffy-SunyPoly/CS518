@@ -38,7 +38,7 @@ int main([[maybe_unused]] int argc, [[maybe_unused]] char* argv[]) {
     //create and register states
     framework.registerState("menu",new MenuState(framework,init));
     framework.registerState("about",new AboutState(framework));
-    framework.registerState("story start",new StoryStartState(framework));
+    framework.registerState("story start",new StoryStartState(framework,init));
 
     //transition to the first state
     framework.transitionTo(framework.getState("menu"));//splash screen
