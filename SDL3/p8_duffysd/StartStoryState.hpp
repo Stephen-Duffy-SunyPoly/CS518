@@ -5,7 +5,7 @@
 class StoryStartState : public qnd::stateMachine::State {
     int currentText = 0;
     int currentTextDisplayedAmount = 0;
-    const int TOTAL_TEXTS = 1;
+    const int TOTAL_TEXTS = 8;
 public:
     explicit StoryStartState(qnd::stateMachine::Framework& framework);
     bool handleEvent(SDL_Event& event) override;
