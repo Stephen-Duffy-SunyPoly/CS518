@@ -16,5 +16,6 @@ bool AboutState::handleEvent(SDL_Event& event) {
 void AboutState::draw(SDL_Renderer* renderer) {
     SDL_SetRenderDrawColor(renderer,120,180,255,255);
     SDL_RenderClear(renderer);
-    generalFont->drawStringCentered(renderer, "ABOUT",400,400);
+    generalFont->drawStringCentered(renderer, "ABOUT",1080/2,50);
+    smallFont->drawStringCentered(renderer, "Game by: Stephen Duffy",1080/2,100);
 }

@@ -13,6 +13,7 @@ constexpr SDL_InitFlags initFLags = SDL_INIT_VIDEO | SDL_INIT_AUDIO;
 
 qnd::Font * generalFont;
 qnd::Font * coolFont;
+qnd::Font * smallFont;
 
 int main([[maybe_unused]] int argc, [[maybe_unused]] char* argv[]) {
 
@@ -28,6 +29,10 @@ int main([[maybe_unused]] int argc, [[maybe_unused]] char* argv[]) {
     init.addTexture(pixelta_regular_png_data, pixelta_regular_png_size,&coolFontTexture,true);
     qnd::Font coolFontL(coolFontTexture);
     coolFont = &coolFontL;
+    SDL_Texture * smallFontTexture;
+    init.addTexture(font_11x16_png_data,font_11x16_png_size,&smallFontTexture,true);
+    qnd::Font smallFontL(smallFontTexture);
+    smallFont = &smallFontL;
 
     //create and register states
     framework.registerState("menu",new MenuState(framework,init));
