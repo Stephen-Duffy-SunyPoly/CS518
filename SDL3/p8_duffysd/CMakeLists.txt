@@ -32,7 +32,9 @@ add_executable(p8_duffysd main.cpp
         globalThings.cpp
         globalThings.hpp
         AboutState.cpp
-        AboutState.hpp)
+        AboutState.hpp
+        StartStoryState.cpp
+        StartStoryState.hpp)
 
 if (MSVC)
     # /W4 is the second-highest warning level for MSVC

@@ -16,7 +16,7 @@ bool MenuState::handleEvent(SDL_Event& event) {
     case SDL_EVENT_MOUSE_BUTTON_DOWN:
         SDL_GetMouseState(&mousePos.x, &mousePos.y);
         if (skateButton^mousePos) {
-            SDL_Log("To Skate");
+            framework->transitionTo(framework->getState("story start"));
         } else if (aboutButton^mousePos) {
             framework->transitionTo(framework->getState("about"));
         } else if (quitButton^mousePos) {

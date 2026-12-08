@@ -1,0 +1,15 @@
+#ifndef P8_DUFFYSD_STARTSTORYSTATE_HPP
+#define P8_DUFFYSD_STARTSTORYSTATE_HPP
+#include <qnd/stateMachine/State.hpp>
+
+class StoryStartState : public qnd::stateMachine::State {
+    int currentText = 0;
+    int currentTextDisplayedAmount = 0;
+    const int TOTAL_TEXTS = 1;
+public:
+    explicit StoryStartState(qnd::stateMachine::Framework& framework);
+    bool handleEvent(SDL_Event& event) override;
+    void draw(SDL_Renderer* renderer) override;
+    void enter() override;
+};
+#endif //P8_DUFFYSD_STARTSTORYSTATE_HPP
