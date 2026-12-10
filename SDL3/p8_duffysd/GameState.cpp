@@ -3,8 +3,9 @@
 #include <qnd/math.hpp>
 
 #include "qnd/stateMachine/Framework.hpp"
-#include "SDL3/SDL_log.h"
+
 constexpr SDL_FRect playArea = {42, 41, 1006, 513};
+float counter = 0;
 
 GameState::GameState(qnd::stateMachine::Framework& framework, qnd::Initializer& init) : qnd::stateMachine::State(framework) {
     init.addTexture(ice_wall_jpeg_data,ice_wall_jpeg_size, &iceTexture);
@@ -92,8 +93,10 @@ void GameState::draw(SDL_Renderer* renderer) {
         holeLocation.x-75, holeLocation.y-75,150,150
     };
     SDL_RenderTexture(renderer, holeTexture, nullptr, &holeRect);
+    float towerStrech = 20.0f * SDL_sinf(SDL_PI_F * counter *2 / 180.0f);
+    float halfTowerStrech = towerStrech/2.0f;
     SDL_FRect towerRect = {
-        towerLocation.x-75.0f,towerLocation.y-150.0f,150,200
+        towerLocation.x-75.0f-halfTowerStrech,towerLocation.y-150.0f+halfTowerStrech,150+towerStrech,200-halfTowerStrech
     };
     SDL_RenderTexture(renderer, towerTexture, nullptr, &towerRect);
 
@@ -102,6 +105,9 @@ void GameState::draw(SDL_Renderer* renderer) {
         playerLocation.x-25, playerLocation.y-25,50,50
     };
     SDL_RenderTexture(renderer, playerTexture, nullptr, &playerRect);
+
+
+    counter++;
 }
 
 void GameState::update(double dt) {
