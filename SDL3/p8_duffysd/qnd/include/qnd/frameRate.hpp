@@ -7,8 +7,9 @@ namespace qnd {
     public:
         FrameRate(unsigned int fps = 30);
         void setFPS(unsigned int fps);
-        unsigned int getFPS();
-        Uint64 getFrameCount();
+        unsigned int getFPS() const;
+        Uint64 getFrameCount() const;
+        Uint64 getLastFrameTime();
 
         void delay();
     private:
@@ -16,6 +17,7 @@ namespace qnd {
         Uint64 start_;
         Uint64 frameNanoSeconds_;
         Uint64 frameCount_=0;
+        Uint64 delayAmount_;
     };
 }
 

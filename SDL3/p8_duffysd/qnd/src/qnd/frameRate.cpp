@@ -14,12 +14,19 @@ void qnd::FrameRate::setFPS(unsigned int fps) {
     start_ = SDL_GetTicksNS();
 }
 
-unsigned int qnd::FrameRate::getFPS() {
+unsigned int qnd::FrameRate::getFPS() const {
     return fps_;
 }
 
-Uint64 qnd::FrameRate::getFrameCount() {
+Uint64 qnd::FrameRate::getFrameCount() const {
     return frameCount_;
+}
+
+Uint64 qnd::FrameRate::getLastFrameTime() {
+    if (delayAmount_ > frameNanoSeconds_) {
+        return 0;
+    }
+    return  frameNanoSeconds_ - delayAmount_;
 }
 
 void qnd::FrameRate::delay() {
@@ -27,9 +34,9 @@ void qnd::FrameRate::delay() {
         return;
     }
     Uint64 elapsed = SDL_GetTicksNS() - start_;
-    Uint64 toDelay = frameNanoSeconds_ - elapsed;
+    delayAmount_ = frameNanoSeconds_ - elapsed;
     if (frameNanoSeconds_ > elapsed) {
-        SDL_DelayPrecise(toDelay);
+        SDL_DelayPrecise(delayAmount_);
     }
     start_ += frameNanoSeconds_;
     frameCount_ ++;

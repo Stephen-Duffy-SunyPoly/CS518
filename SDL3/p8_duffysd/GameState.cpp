@@ -1,7 +1,7 @@
 #include "GameState.hpp"
 #include <assets.h>
 GameState::GameState(qnd::stateMachine::Framework& framework, qnd::Initializer& init) : qnd::stateMachine::State(framework) {
-    init.addTexture(ice_png_data,ice_png_size, &iceTexture);
+    init.addTexture(ice_wall_jpeg_data,ice_wall_jpeg_size, &iceTexture);
     init.addTexture(hole_png_data,hole_png_size, &holeTexture);
 }
 bool GameState::handleEvent(SDL_Event& event) {
