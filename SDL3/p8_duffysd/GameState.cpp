@@ -12,6 +12,8 @@ GameState::GameState(qnd::stateMachine::Framework& framework, qnd::Initializer& 
     init.addTexture(hole_png_data,hole_png_size, &holeTexture);
     init.addTexture(tower_jpg_data,tower_jpg_size, &towerTexture,true);
     init.addTexture(player_jpeg_data,player_jpeg_size, &playerTexture, true);
+    init.addTexture(gleam_png_data,gleam_png_size, &gleamTexture);
+    gleamSprite = new qnd::SpriteSheet(gleamTexture,30,1);
 }
 
 bool GameState::handleEvent(SDL_Event& event) {
@@ -81,6 +83,9 @@ void GameState::enter() {
     downPressed = false;
     leftPressed = false;
     rightPressed = false;
+
+    gleamLocation = {.x = static_cast<float>(SDL_rand(static_cast<Sint32>(playArea.w)))+playArea.x,.y = static_cast<float>(SDL_rand(static_cast<Sint32>(playArea.h)))+playArea.y};
+    gleamLocation2 = {.x = static_cast<float>(SDL_rand(static_cast<Sint32>(playArea.w)))+playArea.x,.y = static_cast<float>(SDL_rand(static_cast<Sint32>(playArea.h)))+playArea.y};
 }
 
 void GameState::draw(SDL_Renderer* renderer) {
@@ -88,7 +93,10 @@ void GameState::draw(SDL_Renderer* renderer) {
     SDL_RenderClear(renderer);
     SDL_RenderTexture(renderer, iceTexture, nullptr, nullptr);
 
-    //gleem here
+    //gleam here
+    gleamSprite->draw(renderer, static_cast<int>(counter)%30,gleamLocation,1);
+    gleamSprite->draw(renderer, static_cast<int>(counter)%30,gleamLocation2,1);
+
     SDL_FRect holeRect = {
         holeLocation.x-75, holeLocation.y-75,150,150
     };
@@ -108,6 +116,10 @@ void GameState::draw(SDL_Renderer* renderer) {
 
 
     counter++;
+    if (static_cast<int>(counter)%30 == 0) {
+        gleamLocation = {.x = static_cast<float>(SDL_rand(static_cast<Sint32>(playArea.w)))+playArea.x,.y = static_cast<float>(SDL_rand(static_cast<Sint32>(playArea.h)))+playArea.y};
+        gleamLocation2 = {.x = static_cast<float>(SDL_rand(static_cast<Sint32>(playArea.w)))+playArea.x,.y = static_cast<float>(SDL_rand(static_cast<Sint32>(playArea.h)))+playArea.y};
+    }
 }
 
 void GameState::update(double dt) {
@@ -147,5 +159,5 @@ void GameState::update(double dt) {
 }
 
 GameState::~GameState() {
-
+    delete gleamSprite;
 }

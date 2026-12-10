@@ -3,20 +3,26 @@
 #include <qnd/stateMachine/State.hpp>
 #include <qnd/initializer.hpp>
 
+#include "qnd/spriteSheet.hpp"
+
 class GameState: public qnd::stateMachine::State {
 
     SDL_Texture * iceTexture = nullptr;
     SDL_Texture * holeTexture = nullptr;
     SDL_Texture * towerTexture = nullptr;
     SDL_Texture * playerTexture = nullptr;
+    SDL_Texture * gleamTexture = nullptr;
     SDL_FPoint holeLocation{};
     SDL_FPoint towerLocation{};
     SDL_FPoint playerLocation{};
     SDL_FPoint playerVelocity{};
+    SDL_FPoint gleamLocation{};
+    SDL_FPoint gleamLocation2{};
     bool upPressed = false;
     bool downPressed = false;
     bool leftPressed = false;
     bool rightPressed = false;
+    qnd::SpriteSheet * gleamSprite = nullptr;
     public:
     GameState(qnd::stateMachine::Framework & framework, qnd::Initializer & init);
     bool handleEvent(SDL_Event& event) override;
