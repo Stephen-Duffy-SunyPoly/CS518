@@ -14,6 +14,10 @@ SDL_FPoint &operator*=(SDL_FPoint & a, float b);
 
 SDL_FPoint operator*(const SDL_FPoint & a, float b);
 
+SDL_FPoint normalize(const SDL_FPoint & a);
+
+float length(const SDL_FPoint & a);
+
 /**Check of a point is inside a rectangle
  * @param r The rectangle to check
  * @param p The point to check

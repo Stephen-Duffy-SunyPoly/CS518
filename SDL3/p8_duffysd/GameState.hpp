@@ -7,7 +7,10 @@ class GameState: public qnd::stateMachine::State {
 
     SDL_Texture * iceTexture = nullptr;
     SDL_Texture * holeTexture = nullptr;
-    SDL_FPoint holeLocation;
+    SDL_Texture * towerTexture = nullptr;
+    SDL_FPoint holeLocation{};
+    SDL_FPoint towerLocation{};
+    SDL_FPoint playerLocation{};
     public:
     GameState(qnd::stateMachine::Framework & framework, qnd::Initializer & init);
     bool handleEvent(SDL_Event& event) override;

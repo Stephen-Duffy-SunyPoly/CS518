@@ -39,6 +39,15 @@ SDL_FPoint operator*(const SDL_FPoint & a, const float b) {
     return result;
 }
 
+SDL_FPoint normalize(const SDL_FPoint& a) {
+    float lengthF = length(a);
+    return {a.x / lengthF, a.y/ lengthF};
+}
+
+float length(const SDL_FPoint & a) {
+    return SDL_sqrtf(a.x*a.x + a.y*a.y);
+}
+
 bool operator^(const SDL_FRect& r, const SDL_FPoint& p) {
     return p.x >= r.x && p.x <= r.x+r.w && p.y >= r.y && p.y <= r.y+r.h;
 }
