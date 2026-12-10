@@ -20,7 +20,8 @@ bool PauseState::handleEvent(SDL_Event &event) {
             default: break;
         }
         return true;
-    } else if (event.type == SDL_EVENT_MOUSE_BUTTON_DOWN) {
+    }
+    if (event.type == SDL_EVENT_MOUSE_BUTTON_DOWN) {
         SDL_FPoint mousePos;
         SDL_GetMouseState(&mousePos.x, &mousePos.y);
         if (yesButton ^ mousePos) {

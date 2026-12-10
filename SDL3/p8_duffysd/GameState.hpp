@@ -26,6 +26,9 @@ class GameState: public qnd::stateMachine::State {
     public:
     GameState(qnd::stateMachine::Framework & framework, qnd::Initializer & init);
     bool handleEvent(SDL_Event& event) override;
+
+    static SDL_FPoint getRandomAreaPoint();
+
     void enter() override;
     void draw(SDL_Renderer* renderer) override;
     void update(double dt) override;

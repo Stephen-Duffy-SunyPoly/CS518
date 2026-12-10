@@ -55,3 +55,12 @@ bool operator^(const SDL_FRect& r, const SDL_FPoint& p) {
 float operator*(const SDL_FPoint &a) {
     return a.x*a.x + a.y*a.y;
 }
+
+bool squareCircleCollide(const SDL_FPoint &squareCorner, const float size, const SDL_FPoint &circleCenter, const float radius) {
+    const float closestX = SDL_max(squareCorner.x, SDL_min(circleCenter.x, squareCorner.x + size));
+    const float closestY = SDL_max(squareCorner.y, SDL_min(circleCenter.y, squareCorner.y + size));
+    const float dx = circleCenter.x - closestX;
+    const float dy = circleCenter.y - closestY;
+
+    return dx * dx + dy * dy <= radius * radius;
+}

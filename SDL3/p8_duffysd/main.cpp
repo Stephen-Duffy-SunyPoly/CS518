@@ -8,6 +8,7 @@
 
 #include "AboutState.hpp"
 #include "GameState.hpp"
+#include "LooseState.hpp"
 #include "PauseState.hpp"
 #include "StartStoryState.hpp"
 
@@ -43,6 +44,7 @@ int main([[maybe_unused]] int argc, [[maybe_unused]] char* argv[]) {
     framework.registerState("story start",new StoryStartState(framework,init));
     framework.registerState("game",new GameState(framework,init));
     framework.registerState("pause",new PauseState(framework));
+    framework.registerState("loose", new LooseState(framework));
 
     //transition to the first state
     framework.transitionTo(framework.getState("menu"));//splash screen

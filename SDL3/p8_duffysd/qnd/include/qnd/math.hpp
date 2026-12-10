@@ -30,4 +30,6 @@ bool operator^(const SDL_FRect& r, const SDL_FPoint& p);
  * @return The squared distance from a point to 0,0
  */
 float operator*(const SDL_FPoint &a);
+
+bool squareCircleCollide(const SDL_FPoint & squareCorner, float size, const SDL_FPoint & circleCenter, float radius);
 #endif //QND_MATH_HPP

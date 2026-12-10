@@ -58,12 +58,19 @@ bool GameState::handleEvent(SDL_Event& event) {
     return false;
 }
 
+SDL_FPoint GameState::getRandomAreaPoint() {
+    return {
+        .x = static_cast<float>(SDL_rand(static_cast<Sint32>(playArea.w))) + playArea.x,
+        .y = static_cast<float>(SDL_rand(static_cast<Sint32>(playArea.h))) + playArea.y
+    };
+}
+
 void GameState::enter() {
-    holeLocation = {.x = static_cast<float>(SDL_rand(static_cast<Sint32>(playArea.w)))+playArea.x,.y = static_cast<float>(SDL_rand(static_cast<Sint32>(playArea.h)))+playArea.y};
+    holeLocation = getRandomAreaPoint();
     do {
-        towerLocation = {.x = static_cast<float>(SDL_rand(static_cast<Sint32>(playArea.w)))+playArea.x,.y = static_cast<float>(SDL_rand(static_cast<Sint32>(playArea.h)))+playArea.y};
+        towerLocation = getRandomAreaPoint();
         playerLocation = holeLocation - towerLocation;
-    } while (length(playerLocation) < 75.0f+35.0f);
+    } while (length(playerLocation) < 53.0f+35.0f);
     playerLocation = normalize(playerLocation);
     for (int i=0;i<1300;i++) {
         //if this location would be outside the play area
@@ -75,7 +82,7 @@ void GameState::enter() {
     //make sure the player is not in the hole
     while (length(playerLocation - holeLocation) < 75.0f+35.0f) {
         //random player position
-        playerLocation = {.x = static_cast<float>(SDL_rand(static_cast<Sint32>(playArea.w)))+playArea.x,.y = static_cast<float>(SDL_rand(static_cast<Sint32>(playArea.h)))+playArea.y};
+        playerLocation = getRandomAreaPoint();
     }
 
     playerVelocity = {};
@@ -84,8 +91,8 @@ void GameState::enter() {
     leftPressed = false;
     rightPressed = false;
 
-    gleamLocation = {.x = static_cast<float>(SDL_rand(static_cast<Sint32>(playArea.w)))+playArea.x,.y = static_cast<float>(SDL_rand(static_cast<Sint32>(playArea.h)))+playArea.y};
-    gleamLocation2 = {.x = static_cast<float>(SDL_rand(static_cast<Sint32>(playArea.w)))+playArea.x,.y = static_cast<float>(SDL_rand(static_cast<Sint32>(playArea.h)))+playArea.y};
+    gleamLocation = getRandomAreaPoint();
+    gleamLocation2 = getRandomAreaPoint();
 }
 
 void GameState::draw(SDL_Renderer* renderer) {
@@ -117,8 +124,8 @@ void GameState::draw(SDL_Renderer* renderer) {
 
     counter++;
     if (static_cast<int>(counter)%30 == 0) {
-        gleamLocation = {.x = static_cast<float>(SDL_rand(static_cast<Sint32>(playArea.w)))+playArea.x,.y = static_cast<float>(SDL_rand(static_cast<Sint32>(playArea.h)))+playArea.y};
-        gleamLocation2 = {.x = static_cast<float>(SDL_rand(static_cast<Sint32>(playArea.w)))+playArea.x,.y = static_cast<float>(SDL_rand(static_cast<Sint32>(playArea.h)))+playArea.y};
+        gleamLocation = getRandomAreaPoint();
+        gleamLocation2 = getRandomAreaPoint();
     }
 }
 
@@ -156,6 +163,12 @@ void GameState::update(double dt) {
     // SDL_Log("dt: %f x:%f, y:%f", dt, playerVelocity.x, playerVelocity.y);
     playerVelocity.x = SDL_clamp(playerVelocity.x, -9, 9);
     playerVelocity.y = SDL_clamp(playerVelocity.y, -9, 9);
+
+    //check if the player hit the hole:
+    if (squareCircleCollide(playerLocation-SDL_FPoint{25.0f,25.0f},50.0f,holeLocation,45.0f)) {
+        //LOOSE
+        framework->pushTransition(framework->getState("loose"));
+    }
 }
 
 GameState::~GameState() {
