@@ -1,17 +1,53 @@
 #include "GameState.hpp"
 #include <assets.h>
 #include <qnd/math.hpp>
+
+#include "SDL3/SDL_log.h"
 constexpr SDL_FRect playArea = {42, 41, 1006, 513};
 
 GameState::GameState(qnd::stateMachine::Framework& framework, qnd::Initializer& init) : qnd::stateMachine::State(framework) {
     init.addTexture(ice_wall_jpeg_data,ice_wall_jpeg_size, &iceTexture);
     init.addTexture(hole_png_data,hole_png_size, &holeTexture);
     init.addTexture(tower_jpg_data,tower_jpg_size, &towerTexture,true);
+    init.addTexture(player_jpeg_data,player_jpeg_size, &playerTexture, true);
 }
 
 bool GameState::handleEvent(SDL_Event& event) {
     if (event.type == SDL_EVENT_KEY_DOWN) {
-        enter();
+        switch (event.key.key) {
+            case SDLK_W:
+                upPressed = true;
+                break;
+            case SDLK_S:
+                downPressed = true;
+                break;
+            case SDLK_A:
+                leftPressed = true;
+                break;
+            case SDLK_D:
+                rightPressed = true;
+                break;
+
+            default: break;
+        }
+        return true;
+    } else if (event.type == SDL_EVENT_KEY_UP) {
+        switch (event.key.key) {
+        case SDLK_W:
+            upPressed = false;
+            break;
+        case SDLK_S:
+            downPressed = false;
+            break;
+        case SDLK_A:
+            leftPressed = false;
+            break;
+        case SDLK_D:
+            rightPressed = false;
+            break;
+
+        default: break;
+        }
         return true;
     }
     return false;
@@ -36,6 +72,12 @@ void GameState::enter() {
         //random player position
         playerLocation = {.x = static_cast<float>(SDL_rand(static_cast<Sint32>(playArea.w)))+playArea.x,.y = static_cast<float>(SDL_rand(static_cast<Sint32>(playArea.h)))+playArea.y};
     }
+
+    playerVelocity = {};
+    upPressed = false;
+    downPressed = false;
+    leftPressed = false;
+    rightPressed = false;
 }
 
 void GameState::draw(SDL_Renderer* renderer) {
@@ -57,11 +99,43 @@ void GameState::draw(SDL_Renderer* renderer) {
     SDL_FRect playerRect = {
         playerLocation.x-25, playerLocation.y-25,50,50
     };
-    SDL_RenderFillRect(renderer, &playerRect);
+    SDL_RenderTexture(renderer, playerTexture, nullptr, &playerRect);
 }
 
 void GameState::update(double dt) {
 
+    playerLocation += playerVelocity;
+    float nx = SDL_clamp(playerLocation.x,playArea.x,playArea.w+playArea.x);
+    float ny = SDL_clamp(playerLocation.y,playArea.y,playArea.h+playArea.y);
+    if (nx != playerLocation.x) {
+        playerLocation.x = nx;
+        playerVelocity.x = 0;
+    }
+    if (ny != playerLocation.y) {
+        playerLocation.y = ny;
+        playerVelocity.y = 0;
+    }
+    //apply drag to the velocity
+    float decel = 0.02;
+    playerVelocity -= playerVelocity * decel;
+
+    float userAcceleration = 0.25;
+
+    if (upPressed) {
+        playerVelocity.y -= userAcceleration;
+    }
+    if (downPressed) {
+        playerVelocity.y += userAcceleration;
+    }
+    if (leftPressed) {
+        playerVelocity.x -= userAcceleration;
+    }
+    if (rightPressed) {
+        playerVelocity.x += userAcceleration;
+    }
+    // SDL_Log("dt: %f x:%f, y:%f", dt, playerVelocity.x, playerVelocity.y);
+    playerVelocity.x = SDL_clamp(playerVelocity.x, -9, 9);
+    playerVelocity.y = SDL_clamp(playerVelocity.y, -9, 9);
 }
 
 GameState::~GameState() {
