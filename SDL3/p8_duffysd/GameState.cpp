@@ -2,6 +2,7 @@
 #include <assets.h>
 #include <qnd/math.hpp>
 
+#include "qnd/stateMachine/Framework.hpp"
 #include "SDL3/SDL_log.h"
 constexpr SDL_FRect playArea = {42, 41, 1006, 513};
 
@@ -27,7 +28,8 @@ bool GameState::handleEvent(SDL_Event& event) {
             case SDLK_D:
                 rightPressed = true;
                 break;
-
+            case SDLK_ESCAPE:
+                framework->pushTransition(framework->getState("pause"));
             default: break;
         }
         return true;
