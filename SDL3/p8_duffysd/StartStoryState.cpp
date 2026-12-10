@@ -36,7 +36,7 @@ bool StoryStartState::handleEvent(SDL_Event& event) {
                 currentText++;
             } else {
                 //move to next state
-                framework->transitionTo(framework->getState("menu"));
+                framework->transitionTo(framework->getState("game"));
             }
         }
         return true;

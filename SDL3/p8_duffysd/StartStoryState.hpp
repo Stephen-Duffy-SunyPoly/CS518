@@ -1,8 +1,7 @@
 #ifndef P8_DUFFYSD_STARTSTORYSTATE_HPP
 #define P8_DUFFYSD_STARTSTORYSTATE_HPP
 #include <qnd/stateMachine/State.hpp>
-
-#include "qnd/initializer.hpp"
+#include <qnd/initializer.hpp>
 #include "qnd/spriteSheet.hpp"
 
 class StoryStartState : public qnd::stateMachine::State {
