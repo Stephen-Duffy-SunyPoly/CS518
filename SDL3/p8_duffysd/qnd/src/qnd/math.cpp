@@ -64,3 +64,10 @@ bool squareCircleCollide(const SDL_FPoint &squareCorner, const float size, const
 
     return dx * dx + dy * dy <= radius * radius;
 }
+
+bool operator^(const SDL_FRect& r, const SDL_FRect& r2) {
+    return r.x <= r2.x+r2.w &&
+   r.x+r.w >= r2.x &&
+   r.y <= r2.y+r2.h &&
+   r.y+r.h >= r2.y;
+}

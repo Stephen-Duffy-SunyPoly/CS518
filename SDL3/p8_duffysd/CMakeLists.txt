@@ -40,7 +40,9 @@ add_executable(p8_duffysd main.cpp
         PauseState.cpp
         PauseState.hpp
         LooseState.cpp
-        LooseState.hpp)
+        LooseState.hpp
+        WinState.cpp
+        WinState.hpp)
 
 if (MSVC)
     # /W4 is the second-highest warning level for MSVC

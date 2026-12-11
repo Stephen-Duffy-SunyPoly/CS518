@@ -11,12 +11,12 @@
 #include "LooseState.hpp"
 #include "PauseState.hpp"
 #include "StartStoryState.hpp"
+#include "WinState.hpp"
 
 
 constexpr SDL_InitFlags initFLags = SDL_INIT_VIDEO | SDL_INIT_AUDIO;
 
 qnd::Font * generalFont;
-qnd::Font * coolFont;
 qnd::Font * smallFont;
 
 int main([[maybe_unused]] int argc, [[maybe_unused]] char* argv[]) {
@@ -29,10 +29,6 @@ int main([[maybe_unused]] int argc, [[maybe_unused]] char* argv[]) {
     init.addTexture(font_22x32_png_data, font_22x32_png_size,&fontTexture,true);
     qnd::Font mainFont(fontTexture);
     generalFont = &mainFont;
-    SDL_Texture * coolFontTexture;
-    init.addTexture(pixelta_regular_png_data, pixelta_regular_png_size,&coolFontTexture,true);
-    qnd::Font coolFontL(coolFontTexture);
-    coolFont = &coolFontL;
     SDL_Texture * smallFontTexture;
     init.addTexture(font_11x16_png_data,font_11x16_png_size,&smallFontTexture,true);
     qnd::Font smallFontL(smallFontTexture);
@@ -45,6 +41,7 @@ int main([[maybe_unused]] int argc, [[maybe_unused]] char* argv[]) {
     framework.registerState("game",new GameState(framework,init));
     framework.registerState("pause",new PauseState(framework));
     framework.registerState("loose", new LooseState(framework));
+    framework.registerState("win",new WinState(framework,init));
 
     //transition to the first state
     framework.transitionTo(framework.getState("menu"));//splash screen

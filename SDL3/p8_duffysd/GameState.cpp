@@ -168,6 +168,16 @@ void GameState::update(double dt) {
     if (squareCircleCollide(playerLocation-SDL_FPoint{25.0f,25.0f},50.0f,holeLocation,45.0f)) {
         //LOOSE
         framework->pushTransition(framework->getState("loose"));
+        return;
+    }
+    SDL_FRect playerRect = {
+        playerLocation.x-25, playerLocation.y-25,50,50
+    };
+    SDL_FRect towerRect = {
+        towerLocation.x-75.0f,towerLocation.y,150,50
+    };
+    if (towerRect ^ playerRect) {//win if reached the tower
+        framework->transitionTo(framework->getState("win"));
     }
 }
 
