@@ -14,7 +14,7 @@ width(width), height(height){
 }
 void qnd::stateMachine::Framework::popTransition() {
     //for now, poping will not be counted as leaving the state
-    stateStack.pop();
+    stateStack.pop()->leave();
     SDL_FlushEvents(SDL_EVENT_FIRST, SDL_EVENT_LAST);
 }
 
@@ -24,9 +24,9 @@ void qnd::stateMachine::Framework::transitionTo(State* state) {
         return;
     }
     //it is worth knowing that this probably should be a 2 step process where this function sets some value that is acted upon later
-    //leave the current state (if it exists)
-    if (stateStack.size()!=0) {
-        stateStack.peak()->leave();
+    //leave all states on the stack (if any exist)
+    while (stateStack.size()!=0) {
+        stateStack.pop()->leave();
     }
     SDL_FlushEvents(SDL_EVENT_FIRST, SDL_EVENT_LAST);
     //clear the transition stack
