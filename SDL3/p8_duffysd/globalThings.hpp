@@ -5,4 +5,6 @@
 extern qnd::Font * generalFont;
 extern qnd::Font * smallFont;
 
+extern int roundNumber;
+
 #endif //P8_DUFFYSD_GLOBALTHINGS_HPP

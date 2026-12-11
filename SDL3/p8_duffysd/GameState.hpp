@@ -2,8 +2,8 @@
 #define P8_DUFFYSD_GAMESTATE_HPP
 #include <qnd/stateMachine/State.hpp>
 #include <qnd/initializer.hpp>
-
-#include "qnd/spriteSheet.hpp"
+#include <qnd/list.hpp>
+#include <qnd/spriteSheet.hpp>
 
 class GameState: public qnd::stateMachine::State {
 
@@ -12,7 +12,7 @@ class GameState: public qnd::stateMachine::State {
     SDL_Texture * towerTexture = nullptr;
     SDL_Texture * playerTexture = nullptr;
     SDL_Texture * gleamTexture = nullptr;
-    SDL_FPoint holeLocation{};
+    qnd::List<SDL_FPoint> holeLocations;
     SDL_FPoint towerLocation{};
     SDL_FPoint playerLocation{};
     SDL_FPoint playerVelocity{};

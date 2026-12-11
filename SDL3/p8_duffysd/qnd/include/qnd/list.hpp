@@ -13,8 +13,8 @@ namespace qnd {
         [[nodiscard]] bool checkInBounds(Uint32 index) const;
     public:
         void add(T & item);
-        T get(Uint32 index);
-        T operator[](Uint32 index);
+        T& get(Uint32 index);
+        T& operator[](Uint32 index);
         [[nodiscard]] Uint32 size() const;
         ~List();
     };
@@ -52,7 +52,7 @@ void qnd::List<T>::add(T& item) {
 }
 
 template <typename T>
-T qnd::List<T>::get(Uint32 index) {
+T& qnd::List<T>::get(Uint32 index) {
     if (!checkInBounds(index)) {
         throw IndexOutOfBoundsException();
     }
@@ -60,7 +60,7 @@ T qnd::List<T>::get(Uint32 index) {
 }
 
 template <typename T>
-T qnd::List<T>::operator[](Uint32 index) {
+T& qnd::List<T>::operator[](Uint32 index) {
     return get(index);
 }
 

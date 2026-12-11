@@ -16,8 +16,6 @@
 
 constexpr SDL_InitFlags initFLags = SDL_INIT_VIDEO | SDL_INIT_AUDIO;
 
-qnd::Font * generalFont;
-qnd::Font * smallFont;
 
 int main([[maybe_unused]] int argc, [[maybe_unused]] char* argv[]) {
 

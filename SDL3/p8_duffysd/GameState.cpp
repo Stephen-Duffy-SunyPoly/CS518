@@ -2,6 +2,7 @@
 #include <assets.h>
 #include <qnd/math.hpp>
 
+#include "globalThings.hpp"
 #include "qnd/stateMachine/Framework.hpp"
 
 constexpr SDL_FRect playArea = {42, 41, 1006, 513};
@@ -66,23 +67,38 @@ SDL_FPoint GameState::getRandomAreaPoint() {
 }
 
 void GameState::enter() {
-    holeLocation = getRandomAreaPoint();
+    roundNumber++;
+    int numberOfHoles = roundNumber/2 +1;
+    holeLocations = qnd::List<SDL_FPoint>();//reset the list
+    for (int i=0;i<numberOfHoles;i++) {
+        SDL_FPoint p ={};
+        holeLocations.add(p);
+    }
+    holeLocations[0] = getRandomAreaPoint();
     do {
         towerLocation = getRandomAreaPoint();
-        playerLocation = holeLocation - towerLocation;
+        playerLocation = holeLocations[0] - towerLocation;
     } while (length(playerLocation) < 53.0f+35.0f);
     playerLocation = normalize(playerLocation);
     for (int i=0;i<1300;i++) {
         //if this location would be outside the play area
-        if (!(playArea ^ (holeLocation + playerLocation*static_cast<float>(i)))) {
-            playerLocation = holeLocation + playerLocation*static_cast<float>(i-1);
+        if (!(playArea ^ (holeLocations[0] + playerLocation*static_cast<float>(i)))) {
+            playerLocation = holeLocations[0] + playerLocation*static_cast<float>(i-1);
             break;
         }
     }
     //make sure the player is not in the hole
-    while (length(playerLocation - holeLocation) < 75.0f+35.0f) {
+    while (length(playerLocation - holeLocations[0]) < 75.0f+35.0f) {
         //random player position
         playerLocation = getRandomAreaPoint();
+    }
+
+    for (int i=1;i<holeLocations.size();i++) {
+        do {
+            //create a new hold location
+            holeLocations[i] = getRandomAreaPoint();
+            //make sure it is valid
+        } while (length(playerLocation - holeLocations[i]) < 75.0f+35.0f || length(towerLocation - holeLocations[i]) < 53.0f+35.0f);
     }
 
     playerVelocity = {};
@@ -104,10 +120,12 @@ void GameState::draw(SDL_Renderer* renderer) {
     gleamSprite->draw(renderer, static_cast<int>(counter)%30,gleamLocation,1);
     gleamSprite->draw(renderer, static_cast<int>(counter)%30,gleamLocation2,1);
 
-    SDL_FRect holeRect = {
-        holeLocation.x-75, holeLocation.y-75,150,150
-    };
-    SDL_RenderTexture(renderer, holeTexture, nullptr, &holeRect);
+    for (int i=0;i<holeLocations.size();i++) {
+        SDL_FRect holeRect = {
+            holeLocations[i].x-75, holeLocations[i].y-75,150,150
+        };
+        SDL_RenderTexture(renderer, holeTexture, nullptr, &holeRect);
+    }
     float towerStrech = 20.0f * SDL_sinf(SDL_PI_F * counter *2 / 180.0f);
     float halfTowerStrech = towerStrech/2.0f;
     SDL_FRect towerRect = {
@@ -129,7 +147,7 @@ void GameState::draw(SDL_Renderer* renderer) {
     }
 }
 
-void GameState::update(double dt) {
+void GameState::update([[maybe_unused]] double dt) {
 
     playerLocation += playerVelocity;
     float nx = SDL_clamp(playerLocation.x,playArea.x,playArea.w+playArea.x);
@@ -143,7 +161,7 @@ void GameState::update(double dt) {
         playerVelocity.y = 0;
     }
     //apply drag to the velocity
-    float decel = 0.02;
+    float decel = 0.02f;
     playerVelocity -= playerVelocity * decel;
 
     float userAcceleration = 0.25;
@@ -165,10 +183,12 @@ void GameState::update(double dt) {
     playerVelocity.y = SDL_clamp(playerVelocity.y, -9, 9);
 
     //check if the player hit the hole:
-    if (squareCircleCollide(playerLocation-SDL_FPoint{25.0f,25.0f},50.0f,holeLocation,45.0f)) {
-        //LOOSE
-        framework->pushTransition(framework->getState("loose"));
-        return;
+    for (int i=0;i<holeLocations.size();i++) {
+        if (squareCircleCollide(playerLocation-SDL_FPoint{25.0f,25.0f},50.0f,holeLocations[i],45.0f)) {
+            //LOOSE
+            framework->pushTransition(framework->getState("loose"));
+            return;
+        }
     }
     SDL_FRect playerRect = {
         playerLocation.x-25, playerLocation.y-25,50,50
