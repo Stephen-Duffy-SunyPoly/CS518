@@ -8,7 +8,8 @@
 constexpr SDL_FRect playArea = {42, 41, 1006, 513};
 float counter = 0;
 
-GameState::GameState(qnd::stateMachine::Framework& framework, qnd::Initializer& init) : qnd::stateMachine::State(framework) {
+GameState::GameState(qnd::stateMachine::Framework& framework, qnd::Initializer& init) :
+music(qnd::Sound(init, ice_wav_data, ice_png_size, true, true)), qnd::stateMachine::State(framework) {
     init.addTexture(ice_wall_jpeg_data,ice_wall_jpeg_size, &iceTexture);
     init.addTexture(hole_png_data,hole_png_size, &holeTexture);
     init.addTexture(tower_jpg_data,tower_jpg_size, &towerTexture,true);
@@ -93,7 +94,7 @@ void GameState::enter() {
         playerLocation = getRandomAreaPoint();
     }
 
-    for (int i=1;i<holeLocations.size();i++) {
+    for (int i=1;i<static_cast<int>(holeLocations.size());i++) {
         do {
             //create a new hold location
             holeLocations[i] = getRandomAreaPoint();
@@ -109,6 +110,7 @@ void GameState::enter() {
 
     gleamLocation = getRandomAreaPoint();
     gleamLocation2 = getRandomAreaPoint();
+    music.replay();
 }
 
 void GameState::draw(SDL_Renderer* renderer) {
@@ -120,7 +122,7 @@ void GameState::draw(SDL_Renderer* renderer) {
     gleamSprite->draw(renderer, static_cast<int>(counter)%30,gleamLocation,1);
     gleamSprite->draw(renderer, static_cast<int>(counter)%30,gleamLocation2,1);
 
-    for (int i=0;i<holeLocations.size();i++) {
+    for (int i=0;i<static_cast<int>(holeLocations.size());i++) {
         SDL_FRect holeRect = {
             holeLocations[i].x-75, holeLocations[i].y-75,150,150
         };
@@ -183,7 +185,7 @@ void GameState::update([[maybe_unused]] double dt) {
     playerVelocity.y = SDL_clamp(playerVelocity.y, -9, 9);
 
     //check if the player hit the hole:
-    for (int i=0;i<holeLocations.size();i++) {
+    for (int i=0;i<static_cast<int>(holeLocations.size());i++) {
         if (squareCircleCollide(playerLocation-SDL_FPoint{25.0f,25.0f},50.0f,holeLocations[i],45.0f)) {
             //LOOSE
             framework->pushTransition(framework->getState("loose"));
@@ -199,6 +201,10 @@ void GameState::update([[maybe_unused]] double dt) {
     if (towerRect ^ playerRect) {//win if reached the tower
         framework->transitionTo(framework->getState("win"));
     }
+}
+
+void GameState::leave() {
+    music.pause();
 }
 
 GameState::~GameState() {

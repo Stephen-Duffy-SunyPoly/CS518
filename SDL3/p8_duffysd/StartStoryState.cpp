@@ -15,7 +15,8 @@ const char * texts[] = {
     "I must SKATE!"
 };
 
-StoryStartState::StoryStartState(qnd::stateMachine::Framework& framework, qnd::Initializer& init) : qnd::stateMachine::State(framework) {
+StoryStartState::StoryStartState(qnd::stateMachine::Framework& framework, qnd::Initializer& init) :
+music(qnd::Sound(init, expo_wav_data, expo_wav_size, true, true)), qnd::stateMachine::State(framework) {
     init.addTexture(dragon_png_data, dragon_png_size, &dragonTexture);
     init.addTexture(dwarf_anim_png_data, dwarf_anim_png_size, &dwarf_anim, true);
     init.addTexture(princes_jpg_data, princes_jpg_size, &princessTexture, true);
@@ -126,6 +127,11 @@ void StoryStartState::draw(SDL_Renderer* renderer) {
 void StoryStartState::enter() {
     currentText = 0;
     currentTextDisplayedAmount = 0;
+    music.replay();
+}
+
+void StoryStartState::leave() {
+    music.pause();
 }
 
 StoryStartState::~StoryStartState() {

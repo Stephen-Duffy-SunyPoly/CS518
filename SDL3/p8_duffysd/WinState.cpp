@@ -13,7 +13,8 @@ const char * textsWin[] = {
 SDL_FRect continueButton ={.x = 240,.y = 230,.w = 200,.h = 50};
 SDL_FRect endButton ={.x = 640,.y = 230,.w = 200,.h = 50};
 
-WinState::WinState(qnd::stateMachine::Framework &framework, qnd::Initializer &init): State(framework) {
+WinState::WinState(qnd::stateMachine::Framework &framework, qnd::Initializer &init):
+    music(init, expo_wav_data, expo_wav_size, true, true), State(framework) {
     init.addTexture(bricks_jpeg_data, bricks_jpeg_size, &background);
     init.addTexture(dwarf_jpg_data, dwarf_jpg_size, &dwarf,true);
     init.addTexture(toad_jpg_data, toad_jpg_size, &toad,true);
@@ -56,6 +57,11 @@ void WinState::enter() {
     currentText = 0;
     currentTextDisplayedAmount = 0;
     continueDisplay = false;
+    music.replay();
+}
+
+void WinState::leave() {
+    music.pause();
 }
 
 void WinState::draw(SDL_Renderer *renderer) {

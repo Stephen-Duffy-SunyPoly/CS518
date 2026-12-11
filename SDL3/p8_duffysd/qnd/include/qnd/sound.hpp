@@ -15,7 +15,7 @@ namespace qnd {
         ~Sound();
 
         void replay() const;
-
+        void pause() const;
     };
 }
 #endif //QND_SOUND_HPP

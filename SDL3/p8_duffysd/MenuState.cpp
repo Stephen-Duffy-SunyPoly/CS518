@@ -11,7 +11,8 @@ SDL_FRect aboutButton ={.x = 440,.y = 370,.w = 200,.h = 50};
 SDL_FRect quitButton ={.x = 440,.y = 470,.w = 200,.h = 50};
 SDL_Texture * backgroundTexture;
 
-MenuState::MenuState(qnd::stateMachine::Framework& framework, qnd::Initializer &init): qnd::stateMachine::State(framework) {
+MenuState::MenuState(qnd::stateMachine::Framework& framework, qnd::Initializer &init):
+    menuMusic(qnd::Sound(init,Title_wav_data,Title_wav_size, true, true)), qnd::stateMachine::State(framework) {
     init.addTexture(menu_png_data,menu_png_size,&backgroundTexture,false);
 }
 bool MenuState::handleEvent(SDL_Event& event) {
@@ -50,4 +51,12 @@ void MenuState::draw(SDL_Renderer* renderer) {
 
     SDL_RenderFillRect(renderer, &quitButton);
     generalFont->drawStringCentered(renderer, "Quit", static_cast<int>(quitButton.x + quitButton.w / 2), static_cast<int>(quitButton.y + quitButton.h / 2));
+}
+
+void MenuState::enter() {
+    menuMusic.replay();
+}
+
+void MenuState::leave() {
+    menuMusic.pause();
 }

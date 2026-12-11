@@ -1,8 +1,10 @@
 #include "LooseState.hpp"
 #include "globalThings.hpp"
 #include <qnd/math.hpp>
+#include <assets.h>
 
-LooseState::LooseState(qnd::stateMachine::Framework &framework): State(framework) {}
+LooseState::LooseState(qnd::stateMachine::Framework &framework,qnd::Initializer & init):
+dieSound(qnd::Sound(init, die_wav_data, die_wav_size, false, true)), State(framework) {}
 
 SDL_FRect okButton ={.x = 440,.y = 270,.w = 200,.h = 50};
 
@@ -33,4 +35,8 @@ void LooseState::draw(SDL_Renderer *renderer) {
     SDL_SetRenderDrawColor(renderer, 120, 120, 120, 255);
     SDL_RenderFillRect(renderer, &okButton);
     generalFont->drawStringCentered(renderer, "Ok", static_cast<int>(okButton.x + okButton.w / 2), static_cast<int>(okButton.y + okButton.h / 2));
+}
+
+void LooseState::enter() {
+    dieSound.replay();
 }

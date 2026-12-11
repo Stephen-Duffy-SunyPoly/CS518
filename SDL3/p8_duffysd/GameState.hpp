@@ -4,6 +4,8 @@
 #include <qnd/initializer.hpp>
 #include <qnd/list.hpp>
 #include <qnd/spriteSheet.hpp>
+#include <qnd/sound.hpp>
+
 
 class GameState: public qnd::stateMachine::State {
 
@@ -23,6 +25,7 @@ class GameState: public qnd::stateMachine::State {
     bool leftPressed = false;
     bool rightPressed = false;
     qnd::SpriteSheet * gleamSprite = nullptr;
+    qnd::Sound music;
     public:
     GameState(qnd::stateMachine::Framework & framework, qnd::Initializer & init);
     bool handleEvent(SDL_Event& event) override;
@@ -32,6 +35,7 @@ class GameState: public qnd::stateMachine::State {
     void enter() override;
     void draw(SDL_Renderer* renderer) override;
     void update(double dt) override;
+    void leave() override;
     ~GameState() override;
 };
 #endif //P8_DUFFYSD_GAMESTATE_HPP

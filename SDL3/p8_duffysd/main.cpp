@@ -38,7 +38,7 @@ int main([[maybe_unused]] int argc, [[maybe_unused]] char* argv[]) {
     framework.registerState("story start",new StoryStartState(framework,init));
     framework.registerState("game",new GameState(framework,init));
     framework.registerState("pause",new PauseState(framework));
-    framework.registerState("loose", new LooseState(framework));
+    framework.registerState("loose", new LooseState(framework,init));
     framework.registerState("win",new WinState(framework,init));
 
     //transition to the first state

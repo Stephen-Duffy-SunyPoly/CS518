@@ -42,3 +42,7 @@ void qnd::Sound::replay() const {
     SDL_PutAudioStreamData(stream,audioInfo.data,static_cast<int>(audioInfo.dataSize));
     SDL_ResumeAudioDevice(deviceID);
 }
+
+void qnd::Sound::pause() const {
+    SDL_PauseAudioStreamDevice(stream);
+}
