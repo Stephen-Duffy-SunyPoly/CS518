@@ -14,7 +14,8 @@ SDL_FRect continueButton ={.x = 240,.y = 230,.w = 200,.h = 50};
 SDL_FRect endButton ={.x = 640,.y = 230,.w = 200,.h = 50};
 
 WinState::WinState(qnd::stateMachine::Framework &framework, qnd::Initializer &init):
-    music(init, expo_wav_data, expo_wav_size, true, true), State(framework) {
+    music(init, expo_wav_data, expo_wav_size, true, true),
+    typing(qnd::Sound(init,text_sound_4_wav_data, text_sound_4_wav_size, true, true)),State(framework) {
     init.addTexture(bricks_jpeg_data, bricks_jpeg_size, &background);
     init.addTexture(dwarf_jpg_data, dwarf_jpg_size, &dwarf,true);
     init.addTexture(toad_jpg_data, toad_jpg_size, &toad,true);
@@ -28,6 +29,7 @@ bool WinState::handleEvent(SDL_Event &event) {
         } else if (currentTextDisplayedAmount == currentTextLength) {
             //move to the next text or on to the game
             currentTextDisplayedAmount = 0;
+            typing.replay();
             if (currentText < TOTAL_TEXTS-1) {
                 currentText++;
             } else {
@@ -58,10 +60,12 @@ void WinState::enter() {
     currentTextDisplayedAmount = 0;
     continueDisplay = false;
     music.replay();
+    typing.replay();
 }
 
 void WinState::leave() {
     music.pause();
+    typing.pause();
 }
 
 void WinState::draw(SDL_Renderer *renderer) {
@@ -107,6 +111,8 @@ void WinState::draw(SDL_Renderer *renderer) {
 
     if (currentTextDisplayedAmount < SDL_strlen(textsWin[currentText])) {
         currentTextDisplayedAmount++;
+    } else {
+        typing.pause();
     }
 
     if (continueDisplay) {

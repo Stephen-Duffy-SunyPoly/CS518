@@ -17,6 +17,7 @@ class WinState : public qnd::stateMachine::State {
     SDL_Texture * dwarf = nullptr;
     SDL_Texture * toad = nullptr;
     qnd::Sound music;
+    qnd::Sound typing;
     public:
     WinState(qnd::stateMachine::Framework& framework, qnd::Initializer &init);
 

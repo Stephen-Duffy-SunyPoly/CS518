@@ -16,7 +16,8 @@ const char * texts[] = {
 };
 
 StoryStartState::StoryStartState(qnd::stateMachine::Framework& framework, qnd::Initializer& init) :
-music(qnd::Sound(init, expo_wav_data, expo_wav_size, true, true)), qnd::stateMachine::State(framework) {
+music(qnd::Sound(init, expo_wav_data, expo_wav_size, true, true)),
+typing(qnd::Sound(init,text_sound_4_wav_data, text_sound_4_wav_size, true, true)), qnd::stateMachine::State(framework) {
     init.addTexture(dragon_png_data, dragon_png_size, &dragonTexture);
     init.addTexture(dwarf_anim_png_data, dwarf_anim_png_size, &dwarf_anim, true);
     init.addTexture(princes_jpg_data, princes_jpg_size, &princessTexture, true);
@@ -33,6 +34,7 @@ bool StoryStartState::handleEvent(SDL_Event& event) {
         } else if (currentTextDisplayedAmount == currentTextLength) {
             //move to the next text or on to the game
             currentTextDisplayedAmount = 0;
+            typing.replay();
             if (currentText < TOTAL_TEXTS-1) {
                 currentText++;
             } else {
@@ -120,6 +122,8 @@ void StoryStartState::draw(SDL_Renderer* renderer) {
 
     if (currentTextDisplayedAmount < SDL_strlen(texts[currentText])) {
         currentTextDisplayedAmount++;
+    } else {
+        typing.pause();
     }
 
 }
@@ -128,10 +132,12 @@ void StoryStartState::enter() {
     currentText = 0;
     currentTextDisplayedAmount = 0;
     music.replay();
+    typing.replay();
 }
 
 void StoryStartState::leave() {
     music.pause();
+    typing.pause();
 }
 
 StoryStartState::~StoryStartState() {

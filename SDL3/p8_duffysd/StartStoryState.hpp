@@ -19,6 +19,7 @@ class StoryStartState : public qnd::stateMachine::State {
 
     qnd::SpriteSheet * dwarf = nullptr;
     qnd::Sound music;
+    qnd::Sound typing;
 public:
     explicit StoryStartState(qnd::stateMachine::Framework& framework, qnd::Initializer& init);
     bool handleEvent(SDL_Event& event) override;
