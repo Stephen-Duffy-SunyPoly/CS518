@@ -22,7 +22,7 @@ WinState::WinState(qnd::stateMachine::Framework &framework, qnd::Initializer &in
 bool WinState::handleEvent(SDL_Event &event) {
     if (event.type == SDL_EVENT_KEY_DOWN) {
         int currentTextLength = static_cast<int>(SDL_strlen(textsWin[currentText]));
-        if (currentTextDisplayedAmount < currentTextLength) {
+        if (currentTextDisplayedAmount < currentTextLength && currentText!=0) {
             currentTextDisplayedAmount = currentTextLength;
         } else if (currentTextDisplayedAmount == currentTextLength) {
             //move to the next text or on to the game
